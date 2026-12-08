@@ -1,7 +1,7 @@
 <Solution>
   <Configurations>
     <Platform Name="x64" />
-    <Platform Name="x86" />
   </Configurations>
-  <Project Path="HazelLearning.vcxproj" />
+  <Project Path="Hazel\Hazel.vcxproj" />
+  <Project Path="Sandbox\Sandbox.vcxproj" />
 </Solution>
