@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Application.cpp">
+    <ClCompile Include="SandboxApp.cpp">
       <Filter>资源文件</Filter>
     </ClCompile>
   </ItemGroup>
