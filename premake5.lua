@@ -26,13 +26,13 @@ project "Hazel"
 
 	files
 	{
-		"Hazel/*.h",
-		"Hazel/*.cpp"
+		"Hazel/src/**.h",
+		"Hazel/src/**.cpp"
 	}
 
 	includedirs
 	{
-		"Hazel",
+		"Hazel/src/Hazel",
 		IncludeDir["spdlog"]
 	}
 
@@ -72,7 +72,7 @@ project "Sandbox"
 
 	includedirs
 	{
-		"Hazel",
+		"Hazel/src/Hazel",
 		IncludeDir["spdlog"]
 	}
 
