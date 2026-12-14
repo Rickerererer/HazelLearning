@@ -1,10 +1,9 @@
-#pragma once
+﻿#pragma once
 
 #include "Core.h"
 
-#include <string>
-#include <functional>
 #include <ostream>
+#include <sstream>
 
 namespace Hazel
 {
@@ -30,8 +29,12 @@ namespace Hazel
 #define EVENT_CLASS_TYPE(type) static EventType GetStaticType() { return EventType::##type; }\
 								virtual EventType GetEventType() const override { return GetStaticType(); }\
 								virtual const char* GetName() const override {return #type;}
+			/*GetStaticType:	不依赖对象获取时间类型
+			  GetEventType:		运行是获取对象类型
+			  GetName:			返回事件名称*/
 
 #define EVENT_CLASS_CATEGORY(category) virtual int GetCategoryFlags() const override {return category;}
+	/*对应前面EventCategory使用enum（可隐式转int进行|，&运算）*/
 
 	class HAZEL_API Event
 	{

@@ -2,9 +2,6 @@
 
 #include "Event.h"
 
-#include <sstream>
-#include <string>
-
 namespace Hazel
 {
 	class HAZEL_API WindowResizeEvent : public Event
