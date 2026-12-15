@@ -43,7 +43,9 @@ project "Hazel"
 
 	filter "system:windows"
 		cppdialect "C++17"
-		staticruntime "On"
+		-- 引擎是 DLL，Sandbox 里 new 出来的 Layer 会在 DLL 里 delete；
+		-- 必须统一用动态 CRT（/MDd、/MD）共享同一个堆，否则跨模块释放会触发堆断言。
+		staticruntime "Off"
 		systemversion "latest"
 
 		buildoptions { "/utf-8" }
@@ -105,7 +107,7 @@ project "Sandbox"
 
 	filter "system:windows"
 		cppdialect "C++17"
-		staticruntime "On"
+		staticruntime "Off"
 		systemversion "latest"
 
 		buildoptions { "/utf-8" }
@@ -129,10 +131,10 @@ project "Sandbox"
 
 include "Hazel/vendor/GLFW"
 
--- vendor 里的 GLFW 工程用动态 CRT(/MD)，和本工程的静态 CRT(/MT) 混链会报 LNK2038；
--- 这里统一成静态 CRT，并把生成物放到 build/GLFW、产物输出到仓库根目录 bin，保持 submodule 干净。
+-- 三个工程统一使用动态 CRT(/MD)，与 vendor 里的 GLFW 保持一致，并把生成物放到
+-- build/GLFW、产物输出到仓库根目录 bin，保持 submodule 干净。
 project "GLFW"
 	location "build/GLFW"
-	staticruntime "On"
+	staticruntime "Off"
 	targetdir ("bin/" .. outputdir .. "/%{prj.name}")
 	objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
